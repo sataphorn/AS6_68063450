@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="th" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FEL'X — Unisex Streetwear</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Sarabun:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg:#f5f5f5;--bg2:#ebebeb;--bg3:#dedede;--text:#111;--text-mid:#444;
+      --text-muted:#888;--border:#ccc;--card-bg:#fff;
+      --nav-bg:rgba(245,245,245,0.94);--footer-bg:#0a0a0a;--footer-txt:#666;
+      --shadow:rgba(0,0,0,0.12);--T:0.32s cubic-bezier(.4,0,.2,1);
+    }
+    [data-theme="dark"]{
+      --bg:#0a0a0a;--bg2:#111;--bg3:#1a1a1a;--text:#f0f0f0;--text-mid:#bbb;
+      --text-muted:#666;--border:#222;--card-bg:#141414;
+      --nav-bg:rgba(10,10,10,0.94);--footer-bg:#000;--footer-txt:#444;
+      --shadow:rgba(0,0,0,0.5);
+    }
+    *,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+    html{scroll-behavior:smooth;}
+    body{font-family:'Sarabun',sans-serif;background:var(--bg);color:var(--text);transition:background var(--T),color var(--T);overflow-x:hidden;}
+    a{color:inherit;text-decoration:none;}
+    img{display:block;max-width:100%;}
+
+    /* NAV */
+    nav{position:sticky;top:0;z-index:200;background:var(--nav-bg);backdrop-filter:blur(14px);border-bottom:1px solid var(--border);transition:background var(--T);}
+    .nav-inner{max-width:1280px;margin:0 auto;padding:0 2rem;height:60px;display:flex;align-items:center;justify-content:space-between;}
+    .nav-logo{font-family:'Bebas Neue',sans-serif;font-size:2rem;letter-spacing:0.12em;color:var(--text);}
+    .nav-logo span{color:var(--text-muted);}
+    .nav-links{display:flex;gap:2.2rem;list-style:none;}
+    .nav-links a{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);transition:color var(--T);position:relative;}
+    .nav-links a::after{content:'';position:absolute;bottom:-3px;left:0;width:0;height:1px;background:var(--text);transition:width var(--T);}
+    .nav-links a:hover{color:var(--text);}
+    .nav-links a:hover::after{width:100%;}
+    .nav-right{display:flex;align-items:center;gap:1rem;}
+    .dark-toggle{width:44px;height:24px;border-radius:50px;background:var(--bg3);border:1px solid var(--border);cursor:pointer;position:relative;transition:background var(--T);flex-shrink:0;}
+    .dark-toggle::after{content:'';position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--text);transition:transform var(--T);}
+    [data-theme="dark"] .dark-toggle::after{transform:translateX(20px);}
+    .hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:4px;}
+    .hamburger span{display:block;width:22px;height:1.5px;background:var(--text);transition:var(--T);}
+    .mobile-menu{display:none;flex-direction:column;background:var(--nav-bg);border-top:1px solid var(--border);padding:1rem 2rem 1.5rem;gap:1rem;}
+    .mobile-menu.open{display:flex;}
+    .mobile-menu a{font-family:'Space Mono',monospace;font-size:0.8rem;text-transform:uppercase;letter-spacing:0.1em;color:var(--text-muted);}
+
+    /* HERO */
+    .hero{position:relative;height:100svh;min-height:600px;display:flex;align-items:flex-end;overflow:hidden;}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(to bottom,rgba(10,10,10,0) 30%,rgba(10,10,10,0.85) 100%),url('https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/590425483_18079130789335175_3945231752408794843_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_ohc=0QRDIymU-LgQ7kNvwHBu-OX&_nc_oc=Adn2fa8zg1K8B6vDVJ2QtkiAG0Y1xzqi9B7pOQ4M5Xw3h7g3MgoExb7J4dj990Rjnt0&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=1J-DwYj_7h3ME7mO0Q3wnQ&oh=00_AfspHRS4W9Ex9IjEmu8eJtqnj4keJnp0Qnq0bFm_hFkBmw&oe=69A1E8C7') center/cover no-repeat;filter:grayscale(100%) brightness(0.9);}
+    .hero-content{position:relative;z-index:2;width:100%;padding:4rem 3rem;display:flex;align-items:flex-end;justify-content:space-between;gap:2rem;}
+    .hero-left{animation:fadeUp 1s ease both;}
+    @keyframes fadeUp{from{opacity:0;transform:translateY(40px);}to{opacity:1;transform:translateY(0);}}
+    .hero-tag{font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.25em;text-transform:uppercase;color:#aaa;margin-bottom:0.8rem;}
+    .hero-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(5rem,14vw,13rem);line-height:0.9;color:#f5f5f5;letter-spacing:0.04em;}
+    .hero-title .outline{-webkit-text-stroke:1.5px #f5f5f5;color:transparent;}
+    .hero-right{text-align:right;animation:fadeUp 1s 0.2s ease both;flex-shrink:0;}
+    .hero-sub{font-size:0.95rem;line-height:1.75;max-width:280px;margin-bottom:1.8rem;margin-left:auto;color:#aaa;}
+    .hero-btns{display:flex;gap:0.8rem;justify-content:flex-end;flex-wrap:wrap;}
+    .btn{display:inline-block;font-family:'Space Mono',monospace;font-size:0.72rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.8rem 1.8rem;cursor:pointer;border:none;transition:all var(--T);}
+    .btn-primary{background:#f5f5f5;color:#111;}
+    .btn-primary:hover{background:#fff;transform:translateY(-2px);box-shadow:0 8px 24px rgba(255,255,255,0.2);}
+    .btn-outline{background:transparent;color:#f5f5f5;border:1px solid rgba(245,245,245,0.4);}
+    .btn-outline:hover{border-color:#f5f5f5;transform:translateY(-2px);}
+
+    /* MARQUEE */
+    .marquee-wrap{background:var(--text);color:var(--bg);overflow:hidden;padding:0.75rem 0;white-space:nowrap;transition:background var(--T),color var(--T);}
+    .marquee-track{display:inline-flex;gap:3rem;animation:marquee 20s linear infinite;}
+    @keyframes marquee{from{transform:translateX(0);}to{transform:translateX(-50%);}}
+    .marquee-item{font-family:'Bebas Neue',sans-serif;font-size:1.1rem;letter-spacing:0.15em;display:inline-flex;align-items:center;gap:1.5rem;}
+    .m-dot{width:5px;height:5px;border-radius:50%;background:currentColor;flex-shrink:0;}
+
+    /* SECTION */
+    .section{padding:7rem 2rem;}
+    .container{max-width:1280px;margin:0 auto;}
+    .sec-eyebrow{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.22em;text-transform:uppercase;color:var(--text-muted);margin-bottom:0.7rem;}
+    .sec-title{font-family:'Bebas Neue',sans-serif;font-size:clamp(2.8rem,5vw,5rem);letter-spacing:0.06em;line-height:0.95;margin-bottom:1.2rem;}
+    .sec-desc{font-size:1rem;color:var(--text-mid);max-width:520px;line-height:1.8;}
+    .sec-header{margin-bottom:4rem;}
+
+    /* ABOUT */
+    .about-section{background:var(--bg2);transition:background var(--T);}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:6rem;align-items:center;}
+    .about-img-wrap{position:relative;}
+    .about-img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(100%);transition:filter 0.5s;}
+    .about-img-wrap:hover .about-img{filter:grayscale(0%);}
+    .about-label{position:absolute;bottom:1.5rem;left:1.5rem;background:var(--text);color:var(--bg);font-family:'Space Mono',monospace;font-size:0.68rem;letter-spacing:0.12em;text-transform:uppercase;padding:0.5rem 1rem;transition:background var(--T),color var(--T);}
+    .about-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:1rem;margin-top:3rem;border-top:1px solid var(--border);padding-top:2rem;}
+    .stat-num{font-family:'Bebas Neue',sans-serif;font-size:2.8rem;letter-spacing:0.05em;line-height:1;}
+    .stat-label{font-family:'Space Mono',monospace;font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-top:0.3rem;}
+
+    /* GALLERY */
+    .gallery-grid{display:grid;grid-template-columns:2fr 1fr 1fr;grid-template-rows:auto auto;gap:0.5rem;}
+    .g-item{overflow:hidden;position:relative;cursor:pointer;background:var(--bg3);}
+    .g-item:first-child{grid-row:span 2;}
+    .g-img{width:100%;height:100%;object-fit:cover;aspect-ratio:3/4;filter:grayscale(100%);transition:transform 0.6s ease,filter 0.5s;}
+    .g-item:first-child .g-img{aspect-ratio:auto;min-height:580px;}
+    .g-item:hover .g-img{transform:scale(1.06);filter:grayscale(0%);}
+    .g-overlay{position:absolute;inset:0;background:rgba(0,0,0,0);transition:background var(--T);display:flex;align-items:flex-end;padding:1.2rem;}
+    .g-item:hover .g-overlay{background:rgba(0,0,0,0.4);}
+    .g-caption{font-family:'Space Mono',monospace;font-size:0.7rem;letter-spacing:0.12em;text-transform:uppercase;color:#fff;opacity:0;transform:translateY(6px);transition:all 0.3s;}
+    .g-item:hover .g-caption{opacity:1;transform:translateY(0);}
+
+    /* CARDS */
+    .cards-section{background:var(--bg2);transition:background var(--T);}
+    .cards-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--border);border:1px solid var(--border);}
+    .card{background:var(--card-bg);transition:background var(--T);}
+    .card-img-wrap{overflow:hidden;aspect-ratio:3/4;position:relative;}
+    .card-img{width:100%;height:100%;object-fit:cover;filter:grayscale(100%);transition:transform 0.55s,filter 0.4s;}
+    .card:hover .card-img{transform:scale(1.05);filter:grayscale(10%);}
+    .card-tag{position:absolute;top:0;left:0;background:var(--text);color:var(--bg);font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;padding:0.35rem 0.7rem;transition:background var(--T),color var(--T);}
+    .card-body{padding:1.2rem 1.2rem 1.5rem;}
+    .card-cat{font-family:'Space Mono',monospace;font-size:0.62rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.4rem;}
+    .card-name{font-family:'Bebas Neue',sans-serif;font-size:1.35rem;letter-spacing:0.06em;margin-bottom:0.4rem;}
+    .card-desc{font-size:0.82rem;color:var(--text-muted);line-height:1.65;margin-bottom:1.1rem;}
+    .card-foot{display:flex;align-items:center;justify-content:space-between;}
+    .card-price{font-family:'Space Mono',monospace;font-size:1rem;font-weight:700;}
+    .card-btn{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.1em;text-transform:uppercase;cursor:pointer;padding:0.5rem 1rem;background:none;color:var(--text);border:1px solid var(--border);transition:all var(--T);}
+    .card-btn:hover{background:var(--text);color:var(--bg);}
+
+    /* FOOTER */
+    footer{background:var(--footer-bg);color:var(--footer-txt);padding:5rem 2rem 2rem;transition:background var(--T);}
+    .footer-inner{max-width:1280px;margin:0 auto;}
+    .footer-top{display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:3rem;padding-bottom:3.5rem;border-bottom:1px solid #1e1e1e;margin-bottom:2rem;}
+    .footer-logo{font-family:'Bebas Neue',sans-serif;font-size:3rem;letter-spacing:0.12em;color:#898989;margin-bottom:1rem;}
+    .footer-tagline{font-size:0.85rem;line-height:1.8;max-width:240px;}
+    .footer-socials{display:flex;gap:0.6rem;margin-top:1.5rem;}
+    .s-link{font-family:'Space Mono',monospace;font-size:0.62rem;letter-spacing:0.08em;text-transform:uppercase;border:1px solid #2a2a2a;padding:0.45rem 0.8rem;transition:all var(--T);color:var(--footer-txt);}
+    .s-link:hover{border-color:#f0f0f0;color:#f0f0f0;}
+    .footer-col-title{font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.18em;text-transform:uppercase;color:#f0f0f0;margin-bottom:1.3rem;}
+    .footer-links{list-style:none;display:flex;flex-direction:column;gap:0.75rem;}
+    .footer-links a{font-size:0.85rem;transition:color var(--T);}
+    .footer-links a:hover{color:#f0f0f0;}
+    .footer-bottom{display:flex;align-items:center;justify-content:space-between;font-family:'Space Mono',monospace;font-size:0.65rem;letter-spacing:0.08em;text-transform:uppercase;}
+
+    /* BACK TO TOP */
+    #back-top{position:fixed;bottom:2rem;right:2rem;width:44px;height:44px;background:var(--text);color:var(--bg);border:none;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;opacity:0;transform:translateY(12px);transition:opacity var(--T),transform var(--T),background var(--T),color var(--T);z-index:99;font-family:'Space Mono',monospace;}
+    #back-top.show{opacity:1;transform:translateY(0);}
+    #back-top:hover{opacity:0.7;}
+
+    /* RESPONSIVE */
+    @media(max-width:1024px){
+      .cards-grid{grid-template-columns:repeat(2,1fr);}
+      .gallery-grid{grid-template-columns:1fr 1fr;}
+      .g-item:first-child{grid-row:auto;}
+      .g-item:first-child .g-img{min-height:auto;}
+      .footer-top{grid-template-columns:1fr 1fr;gap:2rem;}
+    }
+    @media(max-width:768px){
+      .nav-links{display:none;}
+      .hamburger{display:flex;}
+      .about-grid{grid-template-columns:1fr;gap:2.5rem;}
+      .hero-content{flex-direction:column;align-items:flex-start;padding:2.5rem 1.5rem;}
+      .hero-right{text-align:left;}
+      .hero-btns{justify-content:flex-start;}
+      .footer-top{grid-template-columns:1fr;}
+      .footer-bottom{flex-direction:column;gap:0.5rem;text-align:center;}
+    }
+    @media(max-width:540px){
+      .cards-grid{grid-template-columns:1fr;}
+      .gallery-grid{grid-template-columns:1fr;}
+      .section{padding:4.5rem 1.2rem;}
+      .hero-title{font-size:4.5rem;}
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <span class="nav-logo">FEL<span>'</span>X</span>
+    <ul class="nav-links">
+      <li><a href="#about">About</a></li>
+      <li><a href="#collection">Collection</a></li>
+      <li><a href="#shop">Shop</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <div class="nav-right">
+      <button class="dark-toggle" id="darkToggle" aria-label="Toggle theme"></button>
+      <button class="hamburger" id="hamburger" aria-label="Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="mobileMenu">
+    <a href="#about">About</a>
+    <a href="#collection">Collection</a>
+    <a href="#shop">Shop</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-left">
+      <p class="hero-tag">Unisex Streetwear · SS25</p>
+      <h1 class="hero-title">WEAR<br><span class="outline">YOUR</span><br>SELF</h1>
+    </div>
+    <div class="hero-right">
+      <p class="hero-sub">สไตล์ที่ไม่มีกรอบ ไม่มีเพศ ไม่มีกฎ — แค่ความเป็นตัวเอง ที่ชัดเจนกว่าเดิม</p>
+      <div class="hero-btns">
+        <a href="#shop" class="btn btn-primary">Shop Now</a>
+        <a href="#collection" class="btn btn-outline">Collection</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- MARQUEE -->
+<div class="marquee-wrap" aria-hidden="true">
+  <div class="marquee-track">
+    <span class="marquee-item">UNISEX<span class="m-dot"></span></span>
+    <span class="marquee-item">STREETWEAR<span class="m-dot"></span></span>
+    <span class="marquee-item">FEL'X<span class="m-dot"></span></span>
+    <span class="marquee-item">NO RULES<span class="m-dot"></span></span>
+    <span class="marquee-item">SS 2025<span class="m-dot"></span></span>
+    <span class="marquee-item">WEAR YOURSELF<span class="m-dot"></span></span>
+    <span class="marquee-item">UNISEX<span class="m-dot"></span></span>
+    <span class="marquee-item">STREETWEAR<span class="m-dot"></span></span>
+    <span class="marquee-item">FEL'X<span class="m-dot"></span></span>
+    <span class="marquee-item">NO RULES<span class="m-dot"></span></span>
+    <span class="marquee-item">SS 2025<span class="m-dot"></span></span>
+    <span class="marquee-item">WEAR YOURSELF<span class="m-dot"></span></span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-img-wrap">
+        <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/588222994_18079458575335175_2812994499557720268_n.jpg?_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_ohc=PByyhjjJRaAQ7kNvwGR5t2x&_nc_oc=Adn5QYiPThk8Z3KpqPEM-5BxZK4iPL6nF8cwVRcPj2LIztn6Ys4GSxTItnqelPtznrY&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=tOOYcKsmkEUa7aBtSpTVrg&oh=00_AfsrmEF2SFMxLLz44alEePtCZY0zCTj1u3wWwx3v-igZhw&oe=69A1F6E0" alt="FEL'X Model" class="about-img"/>
+        <span class="about-label">FEL'X · Bangkok</span>
+      </div>
+      <div>
+        <p class="sec-eyebrow">เกี่ยวกับ FEL'X</p>
+        <h2 class="sec-title">FASHION<br>WITHOUT<br>LABELS</h2>
+        <p class="sec-desc">FEL'X คือแบรนด์สตรีทแวร์ยูนิเซ็กจากกรุงเทพฯ ที่เชื่อว่าแฟชั่นไม่ควรมีกรอบเพศ เราออกแบบทุกชิ้นให้ใส่ได้ทุกคน ทุกตัวตน ทุกวัน</p>
+        <p class="sec-desc" style="margin-top:1rem;">วัสดุคุณภาพสูง ตัดเย็บพิถีพิถัน พร้อมดีไซน์ที่พูดแทนตัวคุณได้ทุกที่</p>
+        <div class="about-stats">
+          <div><div class="stat-num">300+</div><div class="stat-label">SKUs</div></div>
+          <div><div class="stat-num">15k+</div><div class="stat-label">Customers</div></div>
+          <div><div class="stat-num">100%</div><div class="stat-label">Unisex</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="section" id="collection">
+  <div class="container">
+    <div class="sec-header">
+      <p class="sec-eyebrow">SS 2025</p>
+      <h2 class="sec-title">THE<br>COLLECTION</h2>
+      <p class="sec-desc">มองโทนเดียว รู้สึกได้ทุกอย่าง</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="g-item">
+        <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/584400388_18077756564335175_8317016659588796722_n.jpg?_nc_cat=106&ccb=1-7&_nc_sid=13d280&_nc_ohc=A17SFkqaK4wQ7kNvwHRGDbS&_nc_oc=AdmX-HxgGow-pSB00zq4GljawKDl_PcZiMJxjGjJA91LSRjYL0GatX8adQfHZCqZvoU&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=IW2eE2D3NoenX9MeQ-gZoQ&oh=00_AfuJYTo2iOyP--pE6kipu7Z4GU4pCCoOKOOCKK6_21YP-Q&oe=69A1F110" alt="Look 1" class="g-img"/>
+        <div class="g-overlay"><span class="g-caption">OVERSIZED SERIES</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/542313122_18068851310335175_8904163637123369047_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_ohc=EE1mNbD8qSIQ7kNvwH0zUSB&_nc_oc=AdmDUmjRs2pGd5XYKkk_Ie7xs-sXIQNKABdypzUjb0E89BBDOhxO1YKtbmZ9lP-U81Y&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=m5zTl4qUGJn0-RtySFEY8Q&oh=00_Afs_dSjqsCDtC2yAq3b2Gf_149B9isKj-LDcEYxeANmSlQ&oe=69A1DA19" alt="Look 2" class="g-img"/>
+        <div class="g-overlay"><span class="g-caption">MONOCHROME EDIT</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/600387284_18079829507335175_6853026115782650845_n.jpg?_nc_cat=100&ccb=1-7&_nc_sid=13d280&_nc_ohc=tuEU2-pWahwQ7kNvwH4Qwn6&_nc_oc=AdnhS5xXqpxEpIfS6XVLO70qDqjl-FndYKNj640iDwI8PyIODDBYXbM0pMlcSJl8ArM&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=zpKggbpP8T1PjZL6_LTMAg&oh=00_AfvDb5DQQSMazLB-Acy_Oa-WIP4eSMAin93CxYOMMVI8IQ&oe=69A1E285" alt="Look 3" class="g-img"/>
+        <div class="g-overlay"><span class="g-caption">STREET ESSENTIALS</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/581033951_18075222023335175_5705955131217890501_n.jpg?_nc_cat=105&ccb=1-7&_nc_sid=13d280&_nc_ohc=5Bb1sQNyWeMQ7kNvwEQd07P&_nc_oc=Adm3Hm0yLg32l8-00qMAQQ9dVyyvDaPDas-m55LGVgNg43vzxPy8FVOYIMd4CwYlcIA&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=XRJtRerfrAmdEJT3L-uQPQ&oh=00_AfuXkCLvFNMHX8a0jIFi6C2APC_pKj8JgEeQVzUnRKCYNA&oe=69A1E1A0" alt="Look 4" class="g-img"/>
+        <div class="g-overlay"><span class="g-caption">NEUTRAL TONES</span></div>
+      </div>
+      <div class="g-item">
+        <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.75761-15/494117628_18055959737335175_5624218694145785948_n.jpg?_nc_cat=109&ccb=1-7&_nc_sid=13d280&_nc_ohc=v6gCJ1WLLJkQ7kNvwESRJXM&_nc_oc=AdmBGlyOAufJiL16Qt7tiNiC0QtVR_pBV6ed2KjESCMdtvBUSBH-CL1q4KM6BwlDkxQ&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=7rR8w_eHSyDbwOyVWwXeEg&oh=00_AfsIWvd6CDuDBGICvj5pedJxOXOfTHWx4RO-KDm4DTU8gw&oe=69A1ED76" alt="Look 5" class="g-img"/>
+        <div class="g-overlay"><span class="g-caption">LAYERING LOOK</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CARDS -->
+<section class="section cards-section" id="shop">
+  <div class="container">
+    <div class="sec-header">
+      <p class="sec-eyebrow">สินค้าแนะนำ</p>
+      <h2 class="sec-title">BEST<br>SELLERS</h2>
+      <p class="sec-desc">Picks ของ Season นี้ที่ขาดไม่ได้</p>
+    </div>
+    <div class="cards-grid">
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/611779031_18082637618335175_5596276549955221972_n.jpg?stp=dst-jpegr_tt6&_nc_cat=102&ccb=1-7&_nc_sid=13d280&_nc_ohc=qt-Yx3XrFa4Q7kNvwEZsKb4&_nc_oc=Adn1ekIrY1AYCkgp5O-N_Rdx7FgKAO_0yV5UkbZb8QbqmiYxbGV-FzZEXqA0r6UKvt8&_nc_zt=23&se=-1&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=fgjDnJ7wwLC_UvK7xxg_XQ&oh=00_AftxaW8mcsq_Yl_sFv_tqPuTwD--A82z7IiP8VjjjJ0KEw&oe=69A1D8B4" alt="Hoodie" class="card-img"/>
+          <span class="card-tag">New</span>
+        </div>
+        <div class="card-body">
+          <p class="card-cat">Hoodie</p>
+          <h3 class="card-name">OVERSIZED</h3>
+          <p class="card-desc">เฮลดี้ผ้าหนา oversize ใส่ได้ทุกเพศ สีเทา/ขาว/ดำ</p>
+          <div class="card-foot"><span class="card-price">฿1,490</span><button class="card-btn">Add to Bag</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.82787-15/580523063_18075290618335175_6950716505874814764_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=13d280&_nc_ohc=_2ervHGqmJUQ7kNvwEBluL7&_nc_oc=AdnbrQlyDn3DVJY5O5SUgz_CG4D7v5QI5rPIX4EEa1YnPLm4lV0RvDtmaXsqBmMRRhs&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=BDfW2t0c9nCfRNX7cONzaQ&oh=00_AftYejBrASQ7LTJIilP634xtbOeWIMeElnCS9T-h-p4iXQ&oe=69A1E253" alt="Cargo" class="card-img"/>
+          <span class="card-tag">Hot</span>
+        </div>
+        <div class="card-body">
+          <p class="card-cat">T-Shirt</p>
+          <h3 class="card-name">BaBy-T</h3>
+          <p class="card-desc">คาร์โก้ขากว้าง ทรง baggy เข้มๆ เท่ทุกซีซั่น</p>
+          <div class="card-foot"><span class="card-price">฿1,290</span><button class="card-btn">Add to Bag</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t39.30808-6/488212881_1124566496351995_5991039057527202821_n.jpg?_nc_cat=103&ccb=1-7&_nc_sid=7b2446&_nc_ohc=ZTsSDAZtRmgQ7kNvwGtrVQF&_nc_oc=AdkWVvg8S0ADLEtQwmVHMwnAOQl7swD6ofdy8YZEdvK8mYmU_oYiBd6tirgDvZetoQ8&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=t5uCzmqzuxiiEG2bXpGWwg&oh=00_AftEwhYe36DzftO9VYIxZubkuU8LLHXeysrOg-RJX1oOig&oe=69A1E4BE" alt="Tee" class="card-img"/>
+        </div>
+        <div class="card-body">
+          <p class="card-cat">T-Shirt</p>
+          <h3 class="card-name">OVERSIZED Shirt</h3>
+          <p class="card-desc">เสื้อยืด oversize พิมพ์กราฟิก exclusive ของ FEL'X</p>
+          <div class="card-foot"><span class="card-price">฿790</span><button class="card-btn">Add to Bag</button></div>
+        </div>
+      </div>
+      <div class="card">
+        <div class="card-img-wrap">
+          <img src="https://scontent.fbkk11-1.fna.fbcdn.net/v/t51.75761-15/474452111_18046405049335175_5146575888882761881_n.jpg?_nc_cat=108&ccb=1-7&_nc_sid=13d280&_nc_ohc=0Bt1MmZ0M3EQ7kNvwHwfba7&_nc_oc=Adm582Bo-etS-RlLBzaKNEb7dKTOjCulXl1-ZrEedmeFvp_haYY9qZPiinrgVZRjyHk&_nc_zt=23&_nc_ht=scontent.fbkk11-1.fna&_nc_gid=lz7NcSZSJpnOvZKW1NuGTA&oh=00_Afs1_ivd5n8LxU6Ybz4DLc7Hqbb487f8jUDxCeciXf--MA&oe=69A1EFD6" alt="Jacket" class="card-img"/>
+          <span class="card-tag">Sale</span>
+        </div>
+        <div class="card-body">
+          <p class="card-cat">T-Shirt</p>
+          <h3 class="card-name">OVERSIZED Shirt</h3>
+          <p class="card-desc">แจ็คเก็ตผ้าร่ม unisex ใส่กันลม กันแดด ทั้ง season</p>
+          <div class="card-foot"><span class="card-price">฿2,190</span><button class="card-btn">Add to Bag</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer id="contact">
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="footer-logo">FEL'X</div>
+        <p class="footer-tagline">จัดทำโดย ศตพร พิณสายเหม<br>68063450</p>
+        <div class="footer-socials">
+          <a href="#" class="s-link">IG</a>
+          <a href="#" class="s-link">TK</a>
+          <a href="#" class="s-link">FB</a>
+          <a href="#" class="s-link">LINE</a>
+        </div>
+      </div>
+      <div>
+        <p class="footer-col-title">Navigate</p>
+        <ul class="footer-links">
+          <li><a href="#about">About</a></li>
+          <li><a href="#collection">Collection</a></li>
+          <li><a href="#shop">Shop</a></li>
+          <li><a href="#">Lookbook</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Help</p>
+        <ul class="footer-links">
+          <li><a href="#">Size Guide</a></li>
+          <li><a href="#">Shipping</a></li>
+          <li><a href="#">Returns</a></li>
+          <li><a href="#">FAQ</a></li>
+        </ul>
+      </div>
+      <div>
+        <p class="footer-col-title">Contact</p>
+        <ul class="footer-links">
+          <li><a href="#">📍 Wongcharoen Market</a></li>
+          <li><a href="#">📞 02-000-0000</a></li>
+          <li><a href="#">✉ hello@felx.th</a></li>
+          <li><a href="#">⏰ ทุกวัน 10:00–20:00</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 FEL'X — ALL RIGHTS RESERVED</span>
+      <span>MADE IN BANGKOK</span>
+    </div>
+  </div>
+</footer>
+
+<button id="back-top" aria-label="Back to top">↑</button>
+
+<script>
+  const html = document.documentElement;
+  const saved = localStorage.getItem('felx-theme') || 'light';
+  html.setAttribute('data-theme', saved);
+  document.getElementById('darkToggle').addEventListener('click', () => {
+    const t = html.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+    html.setAttribute('data-theme', t);
+    localStorage.setItem('felx-theme', t);
+  });
+  const btn = document.getElementById('back-top');
+  window.addEventListener('scroll', () => btn.classList.toggle('show', scrollY > 500));
+  btn.addEventListener('click', () => window.scrollTo({top:0,behavior:'smooth'}));
+  const hbg = document.getElementById('hamburger');
+  const mob = document.getElementById('mobileMenu');
+  hbg.addEventListener('click', () => mob.classList.toggle('open'));
+  mob.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mob.classList.remove('open')));
+</script>
+</body>
+</html>
